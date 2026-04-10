@@ -1,12 +1,12 @@
 # PureBasic FreeImage Wrapper
-A small PureBasic module and demo for loading images through FreeImage and saving them as PNG or WebP.
+A PureBasic module and demo for loading images through FreeImage and saving them as PNG or WebP.
 
-<img src="https://img.shields.io/badge/version-v0.1.2-blue?style=flat-square&logo=github">
-<img src="https://img.shields.io/badge/license-MIT-green?style=flat-square&logo=open-source-initiative">
-<img src="https://img.shields.io/badge/status-active-brightgreen?style=flat-square">
-<img src="https://img.shields.io/badge/offline-tool-blue?style=flat-square">
-<img src="https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square&logo=windows">
-<img src="https://img.shields.io/badge/language-PureBasic-red?style=flat-square">
+![Language](https://img.shields.io/badge/language-PureBasic-red?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square&logo=windows)
+![Version](https://img.shields.io/badge/version-v0.1.2-blue?style=flat-square&logo=github)
+![Status](https://img.shields.io/badge/status-active-brightgreen?style=flat-square)
+![Type](https://img.shields.io/badge/type-offline--tool-blue?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square&logo=open-source-initiative)
 
 ![Program Screenshot](./assets/img/Screenshot_Demo_UI.jpg)
 
