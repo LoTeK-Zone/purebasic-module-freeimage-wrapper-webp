@@ -1,0 +1,2 @@
+Place the required FreeImage DLL (32 or 64 Bit) in this folder.
+See README.md and THIRDPARTY.md for details.
