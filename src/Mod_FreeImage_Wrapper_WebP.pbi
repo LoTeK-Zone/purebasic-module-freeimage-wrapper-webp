@@ -6,8 +6,8 @@
 ; Web: https://lotek-zone.com/
 ; GitHub: https://github.com/LoTeK-Zone
 ; Repository: https://github.com/LoTeK-Zone/purebasic-module-freeimage-wrapper-webp
-; Version: v0.1.2
-; Last Updated: 2026-04-10
+; Version: v0.1.3
+; Last Updated: 2026-04-11
 ; License: MIT
 ; ==================================================================================================
 
@@ -27,13 +27,13 @@ DeclareModule Mod_FreeImage
 
    Declare.b LoadImageWebP(sFile$)
    Declare.b IsImageLoaded()
-   Declare.q GetPBImage()
-   Declare.q GetImageWidth()
-   Declare.q GetImageHeight()
+   Declare.i GetPBImage()
+   Declare.i GetImageWidth()
+   Declare.i GetImageHeight()
    Declare.s GetSourceFile()
 
    Declare.b SaveLoadedImageAsPNG(sFile$)
-   Declare.b SaveLoadedImageAsWEBP(sFile$, qQuality.q = 90, bLossless.b = #False)
+   Declare.b SaveLoadedImageAsWEBP(sFile$, qQuality.i = 90, bLossless.b = #False)
 
    Declare.s GetLastError()
    Declare.s GetVersion()
@@ -51,62 +51,62 @@ Module Mod_FreeImage
 
    Structure imageState
       bLoaded.b
-      qPBImage.q
-      qFIBitmapOriginal.q
-      qFIBitmap32.q
-      qWidth.q
-      qHeight.q
+      qPBImage.i
+      qFIBitmapOriginal.i
+      qFIBitmap32.i
+      qWidth.i
+      qHeight.i
       sSourceFile$
    EndStructure
 
    Structure freeImageAPI
-      qLibrary.q
-      qInitialized.q
-      qFunctionInitialise.q
-      qFunctionDeInitialise.q
-      qFunctionGetVersion.q
-      qFunctionSetOutputMessage.q
-      qFunctionGetFileTypeU.q
-      qFunctionGetFIFFromFilenameU.q
-      qFunctionFIFSupportsReading.q
-      qFunctionLoadU.q
-      qFunctionUnload.q
-      qFunctionConvertTo32Bits.q
-      qFunctionGetWidth.q
-      qFunctionGetHeight.q
-      qFunctionGetPitch.q
-      qFunctionConvertToRawBits.q
-      qFunctionSaveU.q
+      qLibrary.i
+      qInitialized.i
+      qFunctionInitialise.i
+      qFunctionDeInitialise.i
+      qFunctionGetVersion.i
+      qFunctionSetOutputMessage.i
+      qFunctionGetFileTypeU.i
+      qFunctionGetFIFFromFilenameU.i
+      qFunctionFIFSupportsReading.i
+      qFunctionLoadU.i
+      qFunctionUnload.i
+      qFunctionConvertTo32Bits.i
+      qFunctionGetWidth.i
+      qFunctionGetHeight.i
+      qFunctionGetPitch.i
+      qFunctionConvertToRawBits.i
+      qFunctionSaveU.i
    EndStructure
 
-   Prototype FreeImage_InitialiseProto(qLoadLocalPluginsOnly.q)
+   Prototype FreeImage_InitialiseProto(qLoadLocalPluginsOnly.i)
    Prototype FreeImage_DeInitialiseProto()
-   Prototype.q FreeImage_GetVersionProto()
+   Prototype.i FreeImage_GetVersionProto()
    Prototype FreeImage_SetOutputMessageProto(*Callback)
-   Prototype.q FreeImage_GetFileTypeUProto(*Filename, qSize.q)
-   Prototype.q FreeImage_GetFIFFromFilenameUProto(*Filename)
-   Prototype.q FreeImage_FIFSupportsReadingProto(qFIF.q)
-   Prototype.q FreeImage_LoadUProto(qFIF.q, *Filename, qFlags.q)
-   Prototype FreeImage_UnloadProto(qDIB.q)
-   Prototype.q FreeImage_ConvertTo32BitsProto(qDIB.q)
-   Prototype.q FreeImage_GetWidthProto(qDIB.q)
-   Prototype.q FreeImage_GetHeightProto(qDIB.q)
-   Prototype.q FreeImage_GetPitchProto(qDIB.q)
-   Prototype FreeImage_ConvertToRawBitsProto(*Bits, qDIB.q, qPitch.q, qBPP.q, qRedMask.q, qGreenMask.q, qBlueMask.q, qTopDown.q)
-   Prototype.q FreeImage_SaveUProto(qFIF.q, qDIB.q, *Filename, qFlags.q)
+   Prototype.i FreeImage_GetFileTypeUProto(*Filename, qSize.i)
+   Prototype.i FreeImage_GetFIFFromFilenameUProto(*Filename)
+   Prototype.i FreeImage_FIFSupportsReadingProto(qFIF.i)
+   Prototype.i FreeImage_LoadUProto(qFIF.i, *Filename, qFlags.i)
+   Prototype FreeImage_UnloadProto(qDIB.i)
+   Prototype.i FreeImage_ConvertTo32BitsProto(qDIB.i)
+   Prototype.i FreeImage_GetWidthProto(qDIB.i)
+   Prototype.i FreeImage_GetHeightProto(qDIB.i)
+   Prototype.i FreeImage_GetPitchProto(qDIB.i)
+   Prototype FreeImage_ConvertToRawBitsProto(*Bits, qDIB.i, qPitch.i, qBPP.i, qRedMask.i, qGreenMask.i, qBlueMask.i, qTopDown.i)
+   Prototype.i FreeImage_SaveUProto(qFIF.i, qDIB.i, *Filename, qFlags.i)
 
    Declare.b LoadFreeImageAPI(sDLLPath$)
    Declare UnloadFreeImageAPI()
    Declare FreeCurrentImage()
-   Declare.b CopyRaw32ToPBImage(*RawBuffer, qPitch.q, qWidth.q, qHeight.q)
-   Declare FreeImageErrorHandler(qFIF.q, *Message)
+   Declare.b CopyRaw32ToPBImage(*RawBuffer, qPitch.i, qWidth.i, qHeight.i)
+   Declare FreeImageErrorHandler(qFIF.i, *Message)
 
    Define Image.imageState
    Define API.freeImageAPI
    Define sLastError$
    Define sVersion$
 
-   Procedure FreeImageErrorHandler(qFIF.q, *Message)
+   Procedure FreeImageErrorHandler(qFIF.i, *Message)
       Shared sLastError$
       Protected sMessage$
 
@@ -219,12 +219,12 @@ Module Mod_FreeImage
       Image\sSourceFile$ = ""
    EndProcedure
 
-   Procedure.b CopyRaw32ToPBImage(*RawBuffer, qPitch.q, qWidth.q, qHeight.q)
+   Procedure.b CopyRaw32ToPBImage(*RawBuffer, qPitch.i, qWidth.i, qHeight.i)
       Shared Image
 
-      Protected qY.q
-      Protected qDestPitch.q
-      Protected qBytesPerLine.q
+      Protected qY.i
+      Protected qDestPitch.i
+      Protected qBytesPerLine.i
       Protected *DestLine
       Protected *SrcLine
 
@@ -314,11 +314,11 @@ Module Mod_FreeImage
    Protected FreeImage_GetPitch.FreeImage_GetPitchProto
    Protected FreeImage_ConvertToRawBits.FreeImage_ConvertToRawBitsProto
 
-   Protected qFIF.q
-   Protected qPitch.q
-   Protected qRawSize.q
+   Protected qFIF.i
+   Protected qPitch.i
+   Protected qRawSize.i
    Protected *RawBuffer
-   Protected qImage.q
+   Protected qImage.i
 
    sLastError$ = ""
 
@@ -334,7 +334,7 @@ Module Mod_FreeImage
 
    FreeCurrentImage()
 
-   ; Normale Formate direkt mit PureBasic laden
+   ; Load normal formats directly with PureBasic
    If IsWebPFile(sFile$) = #False
       qImage = LoadImage(#PB_Any, sFile$)
       If qImage = 0
@@ -353,7 +353,7 @@ Module Mod_FreeImage
       ProcedureReturn #True
    EndIf
 
-   ; Nur WEBP speziell über FreeImage laden
+   ; Load only WebP specifically through FreeImage
    FreeImage_GetFileTypeU        = API\qFunctionGetFileTypeU
    FreeImage_GetFIFFromFilenameU = API\qFunctionGetFIFFromFilenameU
    FreeImage_FIFSupportsReading  = API\qFunctionFIFSupportsReading
@@ -434,17 +434,17 @@ EndProcedure
       ProcedureReturn Image\bLoaded
    EndProcedure
 
-   Procedure.q GetPBImage()
+   Procedure.i GetPBImage()
       Shared Image
       ProcedureReturn Image\qPBImage
    EndProcedure
 
-   Procedure.q GetImageWidth()
+   Procedure.i GetImageWidth()
       Shared Image
       ProcedureReturn Image\qWidth
    EndProcedure
 
-   Procedure.q GetImageHeight()
+   Procedure.i GetImageHeight()
       Shared Image
       ProcedureReturn Image\qHeight
    EndProcedure
@@ -473,13 +473,13 @@ EndProcedure
       ProcedureReturn #True
    EndProcedure
 
-   Procedure.b SaveLoadedImageAsWEBP(sFile$, qQuality.q = 90, bLossless.b = #False)
+   Procedure.b SaveLoadedImageAsWEBP(sFile$, qQuality.i = 90, bLossless.b = #False)
       Shared API, Image
       Shared sLastError$
 
       Protected FreeImage_SaveU.FreeImage_SaveUProto
-      Protected qResult.q
-      Protected qFlags.q
+      Protected qResult.i
+      Protected qFlags.i
 
       sLastError$ = ""
 
@@ -553,15 +553,15 @@ CompilerIf #PB_Compiler_IsMainFile
    #TopBarHeight = 72
 
    Structure gui
-      qWindow.q
-      qButtonLoad.q
-      qButtonSavePNG.q
-      qButtonSaveWEBP.q
-      qStringQuality.q
-      qCheckLossless.q
-      qScrollArea.q
-      qImagePreview.q
-      qTextStatus.q
+      qWindow.i
+      qButtonLoad.i
+      qButtonSavePNG.i
+      qButtonSaveWEBP.i
+      qStringQuality.i
+      qCheckLossless.i
+      qScrollArea.i
+      qImagePreview.i
+      qTextStatus.i
    EndStructure
 
    Define GUI.gui
@@ -660,7 +660,7 @@ CompilerIf #PB_Compiler_IsMainFile
 
    Procedure SaveDemoWEBP()
       Protected sFile$
-      Protected qQuality.q
+      Protected qQuality.i
       Protected bLossless.b
 
       If Mod_FreeImage::IsImageLoaded() = #False
